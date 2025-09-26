@@ -1,0 +1,260 @@
+2.1 Viết chương trình C++ để xem kích thước của từng kiểu dữ liệu cơ
+bản đã học (int, float, char, double, bool, ...)
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Kich thuoc cua cac kieu du lieu co ban " << endl;
+    cout << "char:      " << sizeof(char)      << " byte" << endl;
+    cout << "bool:      " << sizeof(bool)      << " byte" << endl;
+    cout << "int:       " << sizeof(int)       << " byte" << endl;
+    cout << "short:     " << sizeof(short)     << " byte" << endl;
+    cout << "long:      " << sizeof(long)      << " byte" << endl;
+    cout << "long long: " << sizeof(long long) << " byte" << endl;
+    cout << "float:     " << sizeof(float)     << " byte" << endl;
+    cout << "double:    " << sizeof(double)    << " byte" << endl;
+    cout << "long double: " << sizeof(long double) << " byte" << endl;
+
+    return 0;
+}
+Giải thích: mỗi dòng sẽ in ra tên kiểu dữ lieu -> kích thước -> chuỗi ký tự "bytes" -> xuống 1 hàng
+
+2.2Viết chương trình C++, tạo các struct có cùng số lượng member,
+cùng kiểu dữ liệu và khác nhau về vị trí sắp xếp, sau đó in size của
+từng struct để kiểm tra việc cấp phát bộ nhớ cho struct liên quan gì
+đến cách sắp xếp bên trong.
+#include <iostream>
+using namespace std;
+
+struct A {
+    int a;     // 4 bytes
+    char b;    // 1 byte
+    double c;  // 8 bytes
+};
+
+struct B {
+    char b;    // 1 byte
+    int a;     // 4 bytes
+    double c;  // 8 bytes
+};
+
+struct C {
+    double c;  // 8 bytes
+    int a;     // 4 bytes
+    char b;    // 1 byte
+};
+
+int main() {
+    cout << "Size of struct A: " << sizeof(A) << " bytes" << endl;
+    cout << "Size of struct B: " << sizeof(B) << " bytes" << endl;
+    cout << "Size of struct C: " << sizeof(C) << " bytes" << endl;
+
+    return 0;
+}
+Giải thích: Khai báo mỗi struct với cấu trúc khác nhau và in ra kích thước của struct do
+
+2.3 Viết chương trình C++, để có thể mô tả tổng quan hiểu biết về hoạt
+động của struct và union.
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct MyStruct {
+    int a;
+    float b;
+    char c[10];
+};
+
+union MyUnion {
+    int a;
+    float b;
+    char c[10];
+};
+
+int main() {
+    MyStruct s;
+    MyUnion u;
+
+    cout << "-STRUCT-" << endl;
+    s.a = 10;
+    s.b = 3.14;
+    strcpy(s.c, "Hello");
+    cout << "Struct a: " << s.a << endl;
+    cout << "Struct b: " << s.b << endl;
+    cout << "Struct c: " << s.c << endl;
+    cout << "Size of struct: " << sizeof(MyStruct) << " bytes" << endl;
+
+    cout << endl;
+    cout << "-UNION-" << endl;
+    u.a = 10;
+    cout << "Union a: " << u.a << endl;
+
+    u.b = 3.14;
+    cout << "Union b: " << u.b << endl;
+    cout << "Union a (sau khi gán b): " << u.a << " (bị thay đổi!)" << endl;
+
+    strcpy(u.c, "Hello");
+    cout << "Union c: " << u.c << endl;
+    cout << "Union a (sau khi gán c): " << u.a << " (bị thay đổi!)" << endl;
+    cout << "Size of union: " << sizeof(MyUnion) << " bytes" << endl;
+
+    return 0;
+}
+Giải thích: sự khác nhau:
+Struct có vùng nhớ riêng - Union dung chung vùng nhớ
+Struct giá trị độc lập - Union gán giá trị sẽ bị ghi de
+
+2.4 Viết chương trình C++, để phân biết được các loại biến khác nhau,
+được cấp phát như thế nào, vòng đời và phạm vi hoạt động của
+chúng.
+#include <iostream>
+using namespace std;
+
+// Biến toàn cục
+int globalVar = 10;
+
+void demoFunction() {
+    int localVar = 5;
+
+    // Biến tĩnh - tồn tại suốt chương trình
+    static int staticVar = 0;
+    staticVar++;
+
+    cout << "Trong hàm demoFunction():\n";
+    cout << "  localVar (auto): " << localVar << " (tồn tại khi hàm chạy)\n";
+    cout << "  staticVar (static): " << staticVar << " (tồn tại suốt chương trình, giữ giá trị qua các lần gọi)\n";
+}
+
+// Biến toàn cục tĩnh: chỉ truy cập được trong file này
+static int fileStaticVar = 100;
+
+int main() {
+    cout << " Demo các loại biến trong C++ \n";
+
+    // Biến tự động (auto) - khai báo trong hàm main()
+    int autoVar = 20;
+    cout << "autoVar (local - auto): " << autoVar << " (chỉ tồn tại trong hàm main)\n";
+
+    // Biến toàn cục
+    cout << "globalVar (global): " << globalVar << " (tồn tại suốt chương trình, truy cập mọi nơi)\n";
+
+    // Biến tĩnh toàn cục
+    cout << "fileStaticVar (global static): " << fileStaticVar << " (chỉ dùng trong file này)\n";
+
+    // Biến hằng (const)
+    const int constVar = 42;
+    cout << "constVar (const): " << constVar << " (không thay đổi giá trị)\n";
+
+    // Biến cấp phát động (dynamic) - dùng new/delete
+    int* dynamicVar = new int(99);
+    cout << "dynamicVar (dynamic): " << *dynamicVar << " (tồn tại đến khi delete)\n";
+
+    // Gọi hàm 2 lần để thấy static hoạt động
+    demoFunction();
+    demoFunction();
+
+    delete dynamicVar; // Giải phóng bộ nhớ động
+    cout << "dynamicVar đã được giải phóng.\n";
+
+    return 0;
+}
+Giải thích: Các loại biến  Cách khai báo	Vòng đời					Phạm vi hoạt động
+		Local (auto)	Trong hàm	Khi hàm bắt đầu → kết thúc	Trong khối/hàm chứa nó
+		Global		Ngoài mọi hàm	Suốt chương trình			Toàn bộ chương trình
+		Static (local)	static trong hàm	Suốt chương trình			Trong khối/hàm chứa nó
+		Static (global)	static ngoài hàm	Suốt chương trình			Trong file chứa nó
+		Const		const			Như biến khai báo			Trong phạm vi khai báo
+		Dynamic		new / delete	Từ khi cấp phát → delete		Thông qua con trỏ
+2.5 Viết chương trình C++, thể hiện được tính năng overloading của
+C++.
+#include <iostream>
+using namespace std;
+
+// Hàm nạp chồng (Function Overloading) 
+int add(int a, int b) {
+    return a + b;
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+string add(string a, string b) {
+    return a + b;
+}
+
+// Toán tử nạp chồng (Operator Overloading)
+class Point {
+private:
+    int x, y;
+public:
+    Point(int _x = 0, int _y = 0) : x(_x), y(_y) {}
+
+    // Nạp chồng toán tử +
+    Point operator + (const Point &p) {
+        return Point(x + p.x, y + p.y);
+    }
+
+    void display() const {
+        cout << "(" << x << ", " << y << ")";
+    }
+};
+
+int main() {
+    cout << "Demo Function Overloading\n";
+    cout << "add(int, int): " << add(2, 3) << endl;
+    cout << "add(double, double): " << add(2.5, 3.7) << endl;
+    cout << "add(string, string): " << add(string("Hello "), string("World")) << endl;
+
+    cout << "\n Demo Operator Overloading\n";
+    Point p1(2, 3), p2(4, 5);
+    Point p3 = p1 + p2; // sử dụng toán tử + đã nạp chồng
+    cout << "p1 + p2 = ";
+    p3.display();
+    cout << endl;
+
+    return 0;
+}
+Giai thich:
+Ham Overloading:
+nhiều hàm cùng tên add() nhưng khác:Số lượng tham số va kiểu dữ liệu tham số
+Toan tu Overloading:
+Cho phép định nghĩa lại cách hoạt động của toán tử  cho đối tượng tự định nghĩa
+
+2.6 Viết chương trình C++, tạo ra hai hàm thể hiện được cách truyền
+tham trị và truyền tham chiếu cho hàm, có ảnh hưởng gì đối với biến
+bên ngoài được sử dụng làm đối số truyền vào hai hàm vừa tạo ra.
+#include <iostream>
+using namespace std;
+
+// Hàm sử dụng truyền tham trị
+void hamThamTri(int a) {
+    a = a * 2;  // Thay đổi giá trị của a trong hàm
+    cout << "Trong hamThamTri, a = " << a << endl;
+}
+
+// Hàm sử dụng truyền tham chiếu
+void hamThamChieu(int &b) {
+    b = b * 2;  // Thay đổi giá trị của b trực tiếp
+    cout << "Trong hamThamChieu, b = " << b << endl;
+}
+
+int main() {
+    int x = 5;
+    int y = 10;
+
+    cout << "Trước khi gọi hàm: x = " << x << ", y = " << y << endl;
+
+    // Gọi hàm truyền tham trị
+    hamThamTri(x);
+    cout << "Sau khi gọi hamThamTri: x = " << x << endl;  // x không thay đổi
+
+    // Gọi hàm truyền tham chiếu
+    hamThamChieu(y);
+    cout << "Sau khi gọi hamThamChieu: y = " << y << endl;  // y bị thay đổi
+
+    return 0;
+}
+Giai thich:
+hamThamTri nhận tham số x theo kiểu tham trị. Bên trong hàm, chúng ta thay đổi giá trị của x, nhưng điều này chỉ ảnh hưởng tới biến x trong hàm, không làm thay đổi giá trị của a ở ngoài hàm.
+hamThamChieu nhận tham số x theo kiểu tham chiếu. Việc thay đổi giá trị của x trong hàm sẽ làm thay đổi giá trị của biến b ở ngoài hàm, vì cả hai tham chiếu đến cùng một vùng nhớ.
