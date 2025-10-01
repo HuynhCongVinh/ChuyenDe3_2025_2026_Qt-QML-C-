@@ -1,0 +1,225 @@
+Lab3_01: Class and object
+#include <iostream>
+using namespace std;
+
+class Human{
+public:
+    string name;
+    int age;
+
+    void Info(){
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age <<endl;
+    }
+};
+main(){
+    Human Human1;
+    Human1.name = "Vinh";
+    Human1.age = 21;
+
+    Human1.Info();
+
+    Human Human2;
+    Human2.name = "Huy";
+    Human2.age = 22;
+
+    Human2.Info();
+}
+Giải thích: Một lớp có các thuộc tính và các hàm
+            Một lớp có thể tạo ra nhiều đối tượng. đối tượng đó có các thuộc tính và hàm mà lớp định nghĩa
+
+Lab3_02:
+#include <iostream>
+using namespace std;
+
+class Animal{
+public:
+    virtual void sound() = 0;
+    void run(){
+        cout << "Tat ca dong vat deu chay" <<endl;
+    }
+};
+
+class Dog : public Animal{
+public:
+    void sound(){
+        cout << "gau gau"<<endl;
+    }
+};
+class Cat : public Animal{
+public:
+    void sound(){
+        cout << "meow meow"<<endl;
+    }
+};
+main(){
+    Dog d;
+    Cat c;
+    d.sound();
+    d.run();
+    c.sound();
+    c.run();
+}
+Giải thích: Hàm sound trong lớp Animal chỉ là hàm trừu tượng 
+            Vào các lớp con như Dog và Cat thì mới định nghĩa cụ thể cho hàm đó
+
+Lab3_03:
+#include <iostream>
+using namespace std;
+
+class Human{
+public:
+    string name;
+    int age;
+
+    void Info(){
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age <<endl;
+    }
+};
+
+class Student : public Human{
+public:
+    int ID;
+
+    void DisplayInfo(){
+        Info();
+        cout<<"Ma sinh vien: "<< ID <<endl;
+    }
+};
+main(){
+    Student student1;
+    student1.name = "Vinh";
+    student1.age = 21;
+    student1.ID = 001122;
+    student1.DisplayInfo();
+}
+Giải thích: Lớp con Student có thể kế thừa các thuốc tính của lớp Human để sử dụng
+
+Lab3_04:
+#include <iostream>
+using namespace std;
+
+class Animal{
+public:
+    virtual void sound(){
+        cout << "Tieng keu cua dong vat";
+    }
+};
+
+class Dog : public Animal{
+public:
+    void sound(){
+        cout << "gau gau"<<endl;
+    }
+};
+class Cat : public Animal{
+public:
+    void sound(){
+        cout << "meow meow"<<endl;
+    }
+};
+main(){
+    Animal *a;
+    Dog d;
+    Cat c;
+
+    a = &d;
+    a->sound();
+
+    a = &c;
+    a->sound();
+}
+Giải thích: Animal là lớp cha, có hàm ảo sound(), các lớp Dog, Cat ghi đè lại hàm sound() để thể hiện hành vi riêng
+
+Lab3_05:
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Human{
+private:
+    string name;
+    int age;
+public:
+    Human(string name1, int age1){
+        name = name1;
+        age = age1;
+    }
+    void setName(string nameB){
+        name = nameB;
+    }
+    string getName(){
+        return name;
+    }
+    void setAge(int ageB){
+        age = ageB;
+    }
+    int getAge(){
+        return age;
+    }
+    void Info(){
+        cout << "Name: " << name <<endl;
+        cout << "Age: " << age << endl;
+    }
+};
+main(){
+    Human human1("Cong Vinh", 21);
+    human1.Info();
+
+    human1.setAge(23);
+    cout << "Sau khi cap nhat";
+    human1.Info();
+}
+Giải thích: 
+Các thuộc tính được khai báo private -> không thể truy cập từ bên ngoài
+Việc thay đổi phải thông qua getter/setter
+
+Lab3_07:
+#include <iostream>
+using namespace std;
+
+class Base{
+private:
+    int privateVar = 1;
+protected:
+    int protectedVar = 2;
+public:
+    int publicVar = 3;
+
+    void showDataFromBase(){
+        cout << "Truy cap tu lop co so";
+        cout << "privateVar = "<<privateVar<<endl;
+        cout << "protectedVar = "<<protectedVar<<endl;
+        cout << "publicVar = "<<publicVar<<endl;
+    }
+};
+
+class BaseSon : Base{
+public:
+    void showDataFromBaseSon(){
+        cout << "Truy cap tu lop con";
+        // cout << "privateVar = "<<privateVar<<endl;
+        cout << "protectedVar = "<<protectedVar<<endl;
+        cout << "publicVar = "<<publicVar<<endl;
+    }
+};
+
+main(){
+    Base b;
+    b.showDataFromBase();
+
+    BaseSon s;
+    s.showDataFromBaseSon();
+
+    cout<<"Truy cap ben ngoai lop";
+    // cout << "privateVar = "<<privateVar<<endl;
+    // cout << "protectedVar = "<<protectedVar<<endl;
+    cout << "publicVar = "<<b.publicVar<<endl;
+
+    return 0;
+}
+Giải thích:
+Private: chỉ có thể truy cập nội bộ trong lớp
+Protected: Có thể truy cập ở cả lớp kế thừa
+Public: Có thể truy cập bên ngoài lớp
