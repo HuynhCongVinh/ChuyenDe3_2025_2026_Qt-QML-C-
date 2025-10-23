@@ -4,25 +4,28 @@ import "Common"
 
 Window {
     width: 900
-    height: 400
+    height: 600
     visible: true
     title: qsTr("Car cluster")
 
-        Icons_left {
-            anchors.fill: parent
-            z: 2
-        }
-        Icons_right {
-            anchors.fill: parent
-            z: 2
-        }
-        Roads {
-            anchors.fill: parent
-            z: 2
-        }
-        //=========================
+    Icons_left {
+        anchors.fill: parent
+        z: 2
+    }
+    Icons_right {
+        anchors.fill: parent
+        z: 2
+    }
+
+    //=========================
+    Rectangle {
+        id: cluster
+        width: 900
+        height: 400
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
         Image {
-            source: "qrc:/img/Panel.png"
+            source: "qrc:/Lab05_QTBasic/img/Panel.png"
             width: 880
             height: 380
             anchors.top: parent.top
@@ -30,35 +33,13 @@ Window {
             anchors.topMargin: 15
             anchors.bottomMargin: 20
         }
-        Image {
-            source: "qrc:/img/Top Bar.png"
-            width: 430
-            height: 70
-            anchors.top: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.topMargin: 15
+        Roads {
+            anchors.fill: parent
+            z: 2
         }
+        //=======================
         Image {
-            source: "qrc:/img/Speedometer.png"
-            width: 320
-            height: 320
-            anchors.right: parent.right
-            anchors.rightMargin: 50
-            anchors.top: parent.top
-            anchors.topMargin: 70
-        }
-        Image {
-            source: "qrc:/img/Tacometer.png"
-            width: 350
-            height: 350
-            anchors.left: parent.left
-            anchors.leftMargin: 35
-            anchors.top: parent.top
-            anchors.topMargin: 55
-        }
-        //====================================
-        Image {
-            source: "qrc:/img/icons/bottom.png"
+            source: "qrc:/Lab05_QTBasic/img/icons/bottom.png"
             width: 430
             height: 60
             anchors.bottom: parent.bottom
@@ -66,7 +47,7 @@ Window {
             anchors.bottomMargin: 15
         }
         Image {
-            source: "qrc:/img/icons/right_w.svg"
+            source: "qrc:/Lab05_QTBasic/img/icons/right_w.svg"
             width: 180
             height: 180
             anchors.right: parent.right
@@ -75,7 +56,7 @@ Window {
             anchors.bottomMargin: 20
         }
         Image {
-            source: "qrc:/img/icons/left_w.svg"
+            source: "qrc:/Lab05_QTBasic/img/icons/left_w.svg"
             width: 180
             height: 180
             anchors.left: parent.left
@@ -84,7 +65,7 @@ Window {
             anchors.bottomMargin: 20
         }
         Image {
-            source: "qrc:/img/icons/desal.svg"
+            source: "qrc:/Lab05_QTBasic/img/icons/desal.svg"
             width: 27
             height: 27
             anchors.right: parent.right
@@ -93,7 +74,7 @@ Window {
             anchors.topMargin: 170
         }
         Image {
-            source: "qrc:/img/icons/feaul.svg"
+            source: "qrc:/Lab05_QTBasic/img/icons/feaul.svg"
             width: 27
             height: 27
             anchors.left: parent.left
@@ -108,7 +89,7 @@ Window {
             anchors.top: parent.top
             anchors.topMargin: 38
             Image {
-                source: "qrc:/img/icons/cloud.svg"
+                source: "qrc:/Lab05_QTBasic/img/icons/cloud.svg"
                 width: 27
                 height: 27
             }
@@ -127,18 +108,106 @@ Window {
             anchors.top: parent.top
             anchors.topMargin: 38
         }
-        QIndicator {
-            anchors.centerIn: parent
-            length: 80
-            thickness: 3
-            needleColor: "red"
-            angle: 0   // góc quay của kim
+    }
+
+    Image {
+        source: "qrc:/Lab05_QTBasic/img/Top Bar.png"
+        width: 430
+        height: 70
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin: 15
+    }
+    Image {
+        source: "qrc:/Lab05_QTBasic/img/Speedometer.png"
+        width: 320
+        height: 320
+        anchors.right: parent.right
+        anchors.rightMargin: 50
+        anchors.top: parent.top
+        anchors.topMargin: 70
+    }
+    Image {
+        source: "qrc:/Lab05_QTBasic/img/Tacometer.png"
+        width: 350
+        height: 350
+        anchors.left: parent.left
+        anchors.leftMargin: 35
+        anchors.top: parent.top
+        anchors.topMargin: 55
+    }
+    //====================================
+    // --- Thanh trượt TACHO ---
+    QSlider {
+        id: tachoSlider
+        widthProgressBar: 250
+        heightProgressBar: 10
+        sizePoint: 18
+        colorBackground: "#404040"
+        colorTimeLine: "#00BCD4"
+        colorPoint: "orange"
+
+        anchors.top: cluster.bottom
+        anchors.topMargin: 40
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: -150
+
+        onPositionChanged: {
+            console.log("Tacho value:", positionPoint)
         }
-        QButton {
-                id: turnLeftBtn
-                anchors.centerIn: parent
-                text: "Turn-Left"
-                onClicked: console.log("Turn-Left clicked!")
+    }
+
+    Text {
+        text: "Tacho"
+        color: "black"
+        font.pixelSize: 16
+        anchors.bottom: tachoSlider.top
+        anchors.bottomMargin: 5
+        anchors.horizontalCenter: tachoSlider.horizontalCenter
+    }
+
+    // --- Thanh trượt SPEED ---
+    QSlider {
+        id: speedSlider
+        widthProgressBar: 250
+        heightProgressBar: 10
+        sizePoint: 18
+        colorBackground: "#404040"
+        colorTimeLine: "#00BCD4"
+        colorPoint: "orange"
+
+        anchors.top: cluster.bottom
+        anchors.topMargin: 40
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: 150
+
+        onPositionChanged: {
+            console.log("Speed value:", positionPoint)
         }
+    }
+
+    Text {
+        text: "Speed"
+        color: "black"
+        font.pixelSize: 16
+        anchors.bottom: speedSlider.top
+        anchors.bottomMargin: 5
+        anchors.horizontalCenter: speedSlider.horizontalCenter
+    }
+
+    // --- Hàng nút điều khiển ---
+    Row {
+        id: controlButtons
+        spacing: 15
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 40
+
+        QButton { text: "Turn-Left" }
+        QButton { text: "Turn-Right" }
+        QButton { text: "Hi-Beam" }
+        QButton { text: "Engine Oil" }
+        QButton { text: "Battery" }
+    }
 }
 

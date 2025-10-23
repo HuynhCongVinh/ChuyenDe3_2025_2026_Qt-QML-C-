@@ -4,7 +4,7 @@ Item {
     anchors.fill: parent
 
     Image {
-        source: "qrc:/img/icons/icons-right/mdi_car-light-high.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/mdi_car-light-high.svg"
         width: 27
         height: 27
         anchors.right: parent.right
@@ -13,7 +13,7 @@ Item {
         anchors.topMargin: 115
     }
     Image {
-        source: "qrc:/img/icons/icons-right/mdi_car-light-fog.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/mdi_car-light-fog.svg"
         width: 27
         height: 27
         anchors.right: parent.right
@@ -22,7 +22,7 @@ Item {
         anchors.topMargin: 95
     }
     Image {
-        source: "qrc:/img/icons/icons-right/mdi_car-light-dimmed.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/mdi_car-light-dimmed.svg"
         width: 27
         height: 27
         anchors.right: parent.right
@@ -31,7 +31,7 @@ Item {
         anchors.topMargin: 75
     }
     Image {
-        source: "qrc:/img/icons/icons-right/mdi_car-brake-paking.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/mdi_car-brake-paking.svg"
         width: 27
         height: 27
         anchors.right: parent.right
@@ -40,7 +40,7 @@ Item {
         anchors.topMargin: 62
     }
     Image {
-        source: "qrc:/img/icons/icons-right/mdi_seatbelt.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/mdi_seatbelt.svg"
         width: 27
         height: 27
         anchors.right: parent.right
@@ -49,7 +49,7 @@ Item {
         anchors.topMargin: 50
     }
     Image {
-        source: "qrc:/img/icons/icons-right/icon-park-solid_right-two.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-right/icon-park-solid_right-two.svg"
         width: 27
         height: 27
         anchors.right: parent.right

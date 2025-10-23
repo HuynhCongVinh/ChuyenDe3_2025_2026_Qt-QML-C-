@@ -4,14 +4,14 @@ Item {
     anchors.fill: parent
 
     Image {
-        source: "qrc:/img/icons/Road/road3.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/Road/road3.svg"
         width: 250
         height: 280
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 35
     }
     Image {
-        source: "qrc:/img/icons/Road/car.png"
+        source: "qrc:/Lab05_QTBasic/img/icons/Road/car.png"
         width: 60
         height: 55
         anchors.centerIn: parent
@@ -19,7 +19,7 @@ Item {
         anchors.horizontalCenterOffset: 15
     }
     Image {
-        source: "qrc:/img/icons/Road/ss.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/Road/ss.svg"
         width: 40
         height: 50
         anchors.left: parent.left
@@ -28,7 +28,7 @@ Item {
         anchors.topMargin: 90
     }
     Image {
-        source: "qrc:/img/icons/Road/mingcute_steering-wheel-fill.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/Road/mingcute_steering-wheel-fill.svg"
         width: 50
         height: 50
         anchors.right: parent.right
@@ -43,7 +43,7 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: 90
         Image {
-            source: "qrc:/img/icons/Road/mdi_turn-right-bold.svg"
+            source: "qrc:/Lab05_QTBasic/img/icons/Road/mdi_turn-right-bold.svg"
             width: 50
             height: 50
         }

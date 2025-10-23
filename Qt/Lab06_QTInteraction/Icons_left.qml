@@ -4,7 +4,7 @@ Item {
     anchors.fill: parent
 
     Image {
-        source: "qrc:/img/icons/icons-left/mdi_car-tire-alert.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/mdi_car-tire-alert.svg"
         width: 27
         height: 27
         anchors.left: parent.left
@@ -13,7 +13,7 @@ Item {
         anchors.topMargin: 115
     }
     Image {
-        source: "qrc:/img/icons/icons-left/mdi_oil.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/mdi_oil.svg"
         width: 27
         height: 27
         anchors.left: parent.left
@@ -22,7 +22,7 @@ Item {
         anchors.topMargin: 95
     }
     Image {
-        source: "qrc:/img/icons/icons-left/ph_engine-bold.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/ph_engine-bold.svg"
         width: 27
         height: 27
         anchors.left: parent.left
@@ -31,7 +31,7 @@ Item {
         anchors.topMargin: 75
     }
     Image {
-        source: "qrc:/img/icons/icons-left/mdi_car-battery.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/mdi_car-battery.svg"
         width: 27
         height: 27
         anchors.left: parent.left
@@ -40,7 +40,7 @@ Item {
         anchors.topMargin: 62
     }
     Image {
-        source: "qrc:/img/icons/icons-left/mdi_car-handbrake.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/mdi_car-handbrake.svg"
         width: 27
         height: 27
         anchors.left: parent.left
@@ -49,7 +49,7 @@ Item {
         anchors.topMargin: 50
     }
     Image {
-        source: "qrc:/img/icons/icons-left/icon-park-solid_right-two.svg"
+        source: "qrc:/Lab05_QTBasic/img/icons/icons-left/icon-park-solid_right-two.svg"
         width: 27
         height: 27
         anchors.left: parent.left
