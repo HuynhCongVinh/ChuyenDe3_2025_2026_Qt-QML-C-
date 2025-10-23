@@ -3,5 +3,6 @@
         <file>main.qml</file>
         <file>Common/QSlider.qml</file>
         <file>Common/QIndicator.qml</file>
+        <file>Common/QButton.qml</file>
     </qresource>
 </RCC>

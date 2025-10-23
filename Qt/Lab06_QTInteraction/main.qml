@@ -18,5 +18,11 @@ Window {
         needleColor: "red"
         angle: 0   // góc quay của kim
     }
+    QButton {
+            id: turnLeftBtn
+            anchors.centerIn: parent
+            text: "Turn-Left"
+            onClicked: console.log("Turn-Left clicked!")
+        }
 }
 
