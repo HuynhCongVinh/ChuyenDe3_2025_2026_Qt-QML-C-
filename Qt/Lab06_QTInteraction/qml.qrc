@@ -4,5 +4,63 @@
         <file>Common/QSlider.qml</file>
         <file>Common/QIndicator.qml</file>
         <file>Common/QButton.qml</file>
+        <file>../Lab05_QTBasic/img/Panel.png</file>
+        <file>../Lab05_QTBasic/img/shade.png</file>
+        <file>../Lab05_QTBasic/img/Speedometer.png</file>
+        <file>../Lab05_QTBasic/img/SportCarFloorShadow.png</file>
+        <file>../Lab05_QTBasic/img/Tacometer.png</file>
+        <file>../Lab05_QTBasic/img/Top Bar.png</file>
+        <file>../Lab05_QTBasic/img/icons/bottom.png</file>
+        <file>../Lab05_QTBasic/img/icons/cloud.svg</file>
+        <file>../Lab05_QTBasic/img/icons/desal.svg</file>
+        <file>../Lab05_QTBasic/img/icons/feaul.svg</file>
+        <file>../Lab05_QTBasic/img/icons/left.svg</file>
+        <file>../Lab05_QTBasic/img/icons/left_w.svg</file>
+        <file>../Lab05_QTBasic/img/icons/right.svg</file>
+        <file>../Lab05_QTBasic/img/icons/right_w.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Vector 1.png</file>
+        <file>../Lab05_QTBasic/img/icons/Vector 1.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Vector 2.png</file>
+        <file>../Lab05_QTBasic/img/icons/Vector 2.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/icon-park-solid_right-two.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/mdi_car-battery.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/mdi_car-handbrake.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/mdi_car-tire-alert.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/mdi_oil.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left/ph_engine-bold.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/icon-park-solid_right-two.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/mdi_car-battery.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/mdi_car-handbrake.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/mdi_car-tire-alert.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/mdi_oil.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-left-checked/ph_engine-bold.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/icon-park-solid_right-two.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/mdi_car-brake-parking.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/mdi_car-light-dimmed.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/mdi_car-light-fog.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/mdi_car-light-high.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right/mdi_seatbelt.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/icon-park-solid_right-two.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/mdi_car-brake-parking.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/mdi_car-light-dimmed.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/mdi_car-light-fog.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/mdi_car-light-high.svg</file>
+        <file>../Lab05_QTBasic/img/icons/icons-right-checked/mdi_seatbelt.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/car.png</file>
+        <file>../Lab05_QTBasic/img/icons/Road/carRoad.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/Frame 33.png</file>
+        <file>../Lab05_QTBasic/img/icons/Road/mdi_clock-time-four-outline.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/mdi_map-marker-outline.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/mdi_turn-right-bold.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/mingcute_steering-wheel-fill.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/road.png</file>
+        <file>../Lab05_QTBasic/img/icons/Road/road2.png</file>
+        <file>../Lab05_QTBasic/img/icons/Road/road3.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/SpeedLimit.svg</file>
+        <file>../Lab05_QTBasic/img/icons/Road/ss.svg</file>
+        <file>../Lab05_QTBasic/Icons_left.qml</file>
+        <file>Icons_left.qml</file>
+        <file>Icons_right.qml</file>
+        <file>Roads.qml</file>
     </qresource>
 </RCC>
