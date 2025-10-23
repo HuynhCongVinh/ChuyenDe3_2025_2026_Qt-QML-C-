@@ -126,6 +126,15 @@ Window {
         anchors.rightMargin: 50
         anchors.top: parent.top
         anchors.topMargin: 70
+
+        QIndicator {
+            id: speedNeedle
+            anchors.centerIn: parent    // Căn giữa ảnh đồng hồ
+            length: 110                 // Chiều dài kim (vừa khít vòng tròn)
+            thickness: 4                // Độ dày kim
+            needleColor: "red"          // Màu kim
+            angle: -30                 // Góc ban đầu (bạn có thể chỉnh sau)
+        }
     }
     Image {
         source: "qrc:/Lab05_QTBasic/img/Tacometer.png"
@@ -135,6 +144,15 @@ Window {
         anchors.leftMargin: 35
         anchors.top: parent.top
         anchors.topMargin: 55
+
+        QIndicator {
+            id: tacoNeedle
+            anchors.centerIn: parent    // Căn giữa ảnh đồng hồ
+            length: 110                 // Chiều dài kim (vừa khít vòng tròn)
+            thickness: 4                // Độ dày kim
+            needleColor: "red"          // Màu kim
+            angle: -30                 // Góc ban đầu (bạn có thể chỉnh sau)
+        }
     }
     //====================================
     // --- Thanh trượt TACHO ---

@@ -62,9 +62,9 @@ Item {
 
     // ⚪ Tâm trục kim (ở đầu phải)
     Rectangle {
-        width: 10
-        height: 10
-        radius: 5
+        width: 20
+        height: 20
+        radius: 10
         color: "gray"
         anchors.centerIn: parent
     }
