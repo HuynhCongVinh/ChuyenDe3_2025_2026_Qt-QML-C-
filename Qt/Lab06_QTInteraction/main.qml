@@ -1,9 +1,22 @@
 import QtQuick 2.15
+import QtQuick.Controls 2.15
+import "Common"
+
+import QtQuick 2.15
 import QtQuick.Window 2.15
 
 Window {
-    width: 640
-    height: 480
+    width: 200
+    height: 200
     visible: true
-    title: qsTr("Hello World")
+    color: "black"
+
+    QIndicator {
+        anchors.centerIn: parent
+        length: 80
+        thickness: 3
+        needleColor: "red"
+        angle: 0   // góc quay của kim
+    }
 }
+
