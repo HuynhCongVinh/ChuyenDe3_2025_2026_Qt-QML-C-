@@ -49,6 +49,7 @@ Item {
         anchors.topMargin: 50
     }
     Image {
+        id: iconTurnLeft
         source: "qrc:/Lab05_QTBasic/img/icons/icons-left/icon-park-solid_right-two.svg"
         width: 27
         height: 27
@@ -56,6 +57,34 @@ Item {
         anchors.leftMargin: 220
         anchors.top: parent.top
         anchors.topMargin: 38
+
+        Timer {
+            id: blinkTimerLeft
+            interval: 400
+            repeat: true
+            running: false
+            onTriggered: {
+                var src = String(iconTurnLeft.source)   // ép kiểu sang string
+                    if (src.indexOf("checked") !== -1) {
+                        iconTurnLeft.source = "qrc:/Lab05_QTBasic/img/icons/icons-left/icon-park-solid_right-two.svg"
+                    } else {
+                        iconTurnLeft.source = "qrc:/Lab05_QTBasic/img/icons/icons-left-checked/icon-park-solid_right-two.svg"
+                    }
+            }
+        }
+
+        // Lắng nghe signal turnLeftChanged từ C++
+        Connections {
+            target: buttonCtrl
+            onTurnLeftChanged: {
+                if (buttonCtrl.turnLeft) {
+                    blinkTimerLeft.start()
+                } else {
+                    blinkTimerLeft.stop()
+                    iconTurnLeft.source = "qrc:/Lab05_QTBasic/img/icons/icons-left/icon-park-solid_right-two.svg"
+                }
+            }
+        }
     }
 
 }

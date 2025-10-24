@@ -227,7 +227,13 @@ Window {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 40
 
-        QButton { text: "Turn-Left" }
+        QButton {
+            id: btnLeft
+            text: "Turn-Left"
+            onClicked: buttonCtrl.toggleTurnLeft()
+            color: buttonCtrl.turnLeft ? "#22aa22" : "#468CCF"
+        }
+
         QButton { text: "Turn-Right" }
         QButton { text: "Hi-Beam" }
         QButton { text: "Engine Oil" }

@@ -36,6 +36,9 @@ int main(int argc, char *argv[])
     Controller needleTacoCtrl;
     engine.rootContext()->setContextProperty("needleTacoCtrl", &needleTacoCtrl);
 
+    Controller buttonCtrl;
+    engine.rootContext()->setContextProperty("buttonCtrl", &buttonCtrl);
+
     engine.load(QUrl(QStringLiteral("qrc:/main.qml")));
     if (engine.rootObjects().isEmpty())
         return -1;
