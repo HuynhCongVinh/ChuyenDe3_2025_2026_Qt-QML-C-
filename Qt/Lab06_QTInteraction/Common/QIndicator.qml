@@ -35,7 +35,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 10
-                text: sliderSpeed.value.toFixed(0)
+                text: root.angle.toFixed(0)
                 color: "white"
                 font.pixelSize: 20
             }

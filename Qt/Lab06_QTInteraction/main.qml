@@ -133,7 +133,7 @@ Window {
             length: 110                 // Chiều dài kim (vừa khít vòng tròn)
             thickness: 4                // Độ dày kim
             needleColor: "red"          // Màu kim
-            angle: -30                 // Góc ban đầu (bạn có thể chỉnh sau)
+            angle: needleSpeedCtrl.angle                 // Góc ban đầu (bạn có thể chỉnh sau)
         }
     }
     Image {
@@ -151,7 +151,7 @@ Window {
             length: 110                 // Chiều dài kim (vừa khít vòng tròn)
             thickness: 4                // Độ dày kim
             needleColor: "red"          // Màu kim
-            angle: -30                 // Góc ban đầu (bạn có thể chỉnh sau)
+            angle: needleTacoCtrl.angle                // Góc ban đầu (bạn có thể chỉnh sau)
         }
     }
     //====================================
@@ -171,7 +171,10 @@ Window {
         anchors.horizontalCenterOffset: -150
 
         onPositionChanged: {
-            console.log("Tacho value:", positionPoint)
+            // Tính giá trị thực theo phần trăm chiều rộng
+            let value = (positionPoint / widthProgressBar) * 200
+            console.log("Tacho value:", value.toFixed(1))
+            needleTacoCtrl.updateFromSlider(value)   // Gửi C++ xử lý
         }
     }
 
@@ -200,7 +203,10 @@ Window {
         anchors.horizontalCenterOffset: 150
 
         onPositionChanged: {
-            console.log("Speed value:", positionPoint)
+            // Tính giá trị thực theo phần trăm chiều rộng
+            let value = (positionPoint / widthProgressBar) * 200
+            console.log("Speed value:", value.toFixed(1))
+            needleSpeedCtrl.updateFromSlider(value)   // Gửi C++ xử lý
         }
     }
 
