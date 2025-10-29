@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file>main.qml</file>
+        <file>Common/QDelegateBox.qml</file>
+        <file>Common/QTextBox.qml</file>
+        <file>Common/QToggleButton.qml</file>
+        <file>Img/darkBg.png</file>
+        <file>Img/iconBltBlack.png</file>
+        <file>Img/iconBltWhite.png</file>
+        <file>Img/lightBg.png</file>
+        <file>Img/top_dark.png</file>
+        <file>Img/top_light.png</file>
+    </qresource>
+</RCC>
