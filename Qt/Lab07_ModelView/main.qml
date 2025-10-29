@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
@@ -138,7 +140,13 @@ Window {
                 width: 70
                 height: 35
                 onClicked: {
-                    console.log("MAC:", macBox.text, "Name:", nameBox.text)
+                    console.log("qml: MAC:", macBox.text, "Name:", nameBox.text)
+                    if (macBox.text !== "" && nameBox.text !== "") {
+                        deviceModel.addDevice(macBox.text, nameBox.text)
+
+                    } else {
+                        console.log("⚠️ Không thêm: MAC hoặc Name trống")
+                    }
                 }
             }
         }
@@ -158,11 +166,42 @@ Window {
         border.color: "#FFFFFF"
         radius: 12
 
-        Text {
-            anchors.centerIn: parent
-            text: "Device List (Coming Soon)"
-            color: mainWindow.textColor
-            font.pixelSize: 20
+        ListView {
+            id: deviceListView
+            anchors.fill: parent
+            anchors.margins: 12
+            model: deviceModel            // model C++ đăng ký trong main.cpp
+            clip: true
+            spacing: 8
+
+            // Delegate dùng QDelegateBox bạn đã chuẩn bị
+            delegate: QDelegateBox {
+                required property int index
+                required property string mac
+                required property string name
+                // set kích thước và màu sắc tuỳ ý
+                widthBox: deviceListView.width - 24
+                widthBoxItem1: 40
+                widthBoxItem2: 170
+                widthBoxItem3: deviceListView.width - 24 - 400
+                heightBox: 40
+                colorBorderBox: "#FFFFFF"
+                colorText: mainWindow.textColor
+                fontSize: 26
+                // QDelegateBox property names: textIndex, textMacID, textNameDevice
+                // deviceModel cung cấp role "mac" và "name", còn "index" là index trong ListView
+                textIndex: (index + 1).toString()
+                textMacID: mac
+                textNameDevice: name
+            }
+
+            // Optional: hiển thị khi rỗng
+            Text {
+                visible: deviceListView.count === 0
+                text: "No devices yet"
+                color: mainWindow.textColor
+                anchors.centerIn: parent
+            }
         }
     }
 }
