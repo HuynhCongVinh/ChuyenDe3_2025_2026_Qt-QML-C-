@@ -10,5 +10,6 @@
         <file>Img/lightBg.png</file>
         <file>Img/top_dark.png</file>
         <file>Img/top_light.png</file>
+        <file>Common/QButton.qml</file>
     </qresource>
 </RCC>

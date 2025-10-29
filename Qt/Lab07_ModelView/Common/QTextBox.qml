@@ -26,7 +26,7 @@ Item {
             anchors.top: bgTB.top
             anchors.topMargin: 5
             anchors.leftMargin: 10
-            font.pixelSize: 30
+            font.pixelSize: 26
             anchors.verticalCenter: bgTB.verticalCenter
             color: rootItem.colorText
         }

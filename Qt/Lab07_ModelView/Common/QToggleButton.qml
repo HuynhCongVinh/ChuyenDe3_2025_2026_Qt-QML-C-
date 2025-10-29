@@ -10,6 +10,8 @@ Item {
     property color colorButton: "#FFFFFF"
     property bool statusBtn: false
 
+    signal toggled(bool state)
+
     Rectangle{
         id: bgBtn
         anchors.fill: rootItem
@@ -25,15 +27,15 @@ Item {
             color: rootItem.colorButton
             anchors.verticalCenter: bgBtn.verticalCenter
             radius: height/2
-            x: 2
+            // x: 2
+            x: rootItem.statusBtn ? (bgBtn.width - width - 2) : 2
 
             MouseArea{
                 anchors.fill: parent
                 onClicked:{
                     rootItem.statusBtn = !rootItem.statusBtn
-                    if(rootItem.statusBtn) pointBtn.x = pointBtn.width +2
-                    else pointBtn.x = 2
-                    console.log("CLICK")
+                    rootItem.toggled(rootItem.statusBtn)
+                    console.log("CLICK, status =", rootItem.statusBtn)
                 }
             }
         }
