@@ -34,7 +34,7 @@ Item {
                 anchors.fill: parent
                 onClicked:{
                     rootItem.statusBtn = !rootItem.statusBtn
-                    rootItem.toggled(rootItem.statusBtn)
+                    rootItem.toggled(rootItem.statusBtn)  // 🔥 phát signal ra ngoài
                     console.log("CLICK, status =", rootItem.statusBtn)
                 }
             }
